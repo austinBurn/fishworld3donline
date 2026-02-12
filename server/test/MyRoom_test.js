@@ -1,7 +1,6 @@
 import assert from "assert";
 import { boot } from "@colyseus/testing";
 
-// import your "app.config.ts" file here.
 import appConfig from "../src/app.config.js";
 
 describe("testing your Colyseus app", () => {
@@ -12,19 +11,16 @@ describe("testing your Colyseus app", () => {
 
   beforeEach(async () => await colyseus.cleanup());
 
-  it("connecting into a room", async () => {
-    // `room` is the server-side Room instance reference.
-    const room = await colyseus.createRoom("my_room", {});
-
-    // `client1` is the client-side `Room` instance reference (same as JavaScript SDK)
+  it("connecting into a fish room", async () => {
+    const room = await colyseus.createRoom("fish_room", { tankId: "test-tank", ownerId: "owner-1" });
     const client1 = await colyseus.connectTo(room);
 
-    // make your assertions
     assert.strictEqual(client1.sessionId, room.clients[0].sessionId);
 
-    // wait for state sync
     await room.waitForNextPatch();
 
-    assert.deepStrictEqual({ mySynchronizedProperty: "Hello world" }, client1.state.toJSON());
+    const state = client1.state.toJSON();
+    assert.ok(state.fishes);
+    assert.ok(state.peicesOfFood);
   });
 });

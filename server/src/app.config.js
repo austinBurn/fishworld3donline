@@ -2,6 +2,7 @@ import configModule from "@colyseus/tools";
 import { monitor } from "@colyseus/monitor";
 import { playground } from "@colyseus/playground";
 import { FishRoom } from "./FishRoom.js";
+import { TankLobbyRoom } from "./TankLobbyRoom.js";
 
 const config = configModule.default || configModule;
 
@@ -9,8 +10,9 @@ export default config({
 
     initializeGameServer: (gameServer) => {
         // Define your room handlers:
-        gameServer.define('fish_room', FishRoom);
-        console.log('FishRoom defined.');
+        gameServer.define('fish_room', FishRoom).filterBy(["tankId"]);
+        gameServer.define('tank_lobby', TankLobbyRoom);
+        console.log('FishRoom and TankLobbyRoom defined.');
     },
 
     initializeExpress: (app) => {

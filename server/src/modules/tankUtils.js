@@ -1,5 +1,5 @@
 // tankUtils.js
-import { Fish, Food } from "shared/src/index.js";
+import { Fish, Food } from "../../../shared/src/index.js";
 
 export function initTestFish(numFishes, state) {
   for (let i = 0; i < numFishes; i++) {
